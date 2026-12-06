@@ -7,49 +7,49 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F4F7F5;--sf:#FFFFFF;--sf2:#EBF2EE;--sf3:#F9FBFA;
-    --ink:#0D1C14;--mute:#5B6E64;--ln:#DCE7E1;--ln2:#CBDAD2;
-    --pri:#057A55;--pri2:#046C4E;--pri3:#10B981;--pris:#DEF7EC;--onpri:#FFFFFF;
-    --ok:#057A55;--onok:#FFFFFF;--oks:#DEF7EC;
-    --acc:#D97706;--accs:#FEF3C7;
-    --bad:#DC2626;--bads:#FEE2E2;
-    --r-xl:26px;--r-lg:20px;--r-md:16px;--r-sm:12px;
-    --sh-xs:0 1px 2px rgba(13,28,20,.04);
-    --sh-sm:0 4px 14px rgba(13,28,20,.05),0 1px 3px rgba(13,28,20,.04);
-    --sh-md:0 12px 28px -6px rgba(13,28,20,.09),0 4px 10px -2px rgba(13,28,20,.04);
-    --sh-up:0 -12px 32px -4px rgba(13,28,20,.12);
-    --g-pri:linear-gradient(135deg,#047857 0%,#0F766E 55%,#115E59 100%);
-    --g-acc:linear-gradient(135deg,#F59E0B 0%,#EA580C 100%);
+    --bg:#F5F7F6;--sf:#FFFFFF;--sf2:#EEF3F0;--sf3:#FAFBFB;
+    --ink:#0B1912;--mute:#5C6F65;--ln:#DFE8E3;--ln2:#CBD9D1;
+    --pri:#047857;--pri2:#065F46;--pri3:#10B981;--pris:#E1F5EC;--onpri:#FFFFFF;
+    --ok:#047857;--onok:#FFFFFF;--oks:#E1F5EC;
+    --acc:#C27803;--accs:#FEF3C7;
+    --bad:#C81E1E;--bads:#FDE8E8;
+    --r-xl:28px;--r-lg:22px;--r-md:16px;--r-sm:12px;
+    --sh-xs:0 1px 2px rgba(11,25,18,.04);
+    --sh-sm:0 6px 18px -4px rgba(11,25,18,.06),0 2px 6px -1px rgba(11,25,18,.03);
+    --sh-md:0 18px 38px -10px rgba(11,25,18,.11),0 6px 14px -4px rgba(11,25,18,.04);
+    --sh-up:0 -14px 36px -6px rgba(11,25,18,.13);
+    --g-pri:linear-gradient(135deg,#047857 0%,#0F766E 55%,#134E4A 100%);
+    --g-acc:linear-gradient(135deg,#D97706 0%,#EA580C 100%);
     color-scheme:light;
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
-      --bg:#07110C;--sf:#0F1C15;--sf2:#16271E;--sf3:#122019;
-      --ink:#ECF7F1;--mute:#8BA296;--ln:#1E3328;--ln2:#294436;
-      --pri:#34D399;--pri2:#6EE7B7;--pri3:#10B981;--pris:rgba(52,211,153,.14);--onpri:#042016;
-      --ok:#34D399;--onok:#042016;--oks:rgba(52,211,153,.14);
+      --bg:#060E0A;--sf:#0E1A14;--sf2:#15251D;--sf3:#111E18;
+      --ink:#EFF7F2;--mute:#8BA296;--ln:#1D3127;--ln2:#284235;
+      --pri:#34D399;--pri2:#6EE7B7;--pri3:#10B981;--pris:rgba(52,211,153,.14);--onpri:#031E14;
+      --ok:#34D399;--onok:#031E14;--oks:rgba(52,211,153,.14);
       --acc:#FBBF24;--accs:rgba(251,191,36,.15);
       --bad:#F87171;--bads:rgba(248,113,113,.15);
-      --sh-xs:0 1px 2px rgba(0,0,0,.35);
-      --sh-sm:0 6px 18px rgba(0,0,0,.35);
-      --sh-md:0 16px 34px rgba(0,0,0,.45);
-      --sh-up:0 -14px 36px rgba(0,0,0,.55);
-      --g-pri:linear-gradient(135deg,#059669 0%,#0D9488 60%,#0F766E 100%);
+      --sh-xs:0 1px 2px rgba(0,0,0,.4);
+      --sh-sm:0 8px 20px rgba(0,0,0,.38);
+      --sh-md:0 20px 42px rgba(0,0,0,.5);
+      --sh-up:0 -16px 38px rgba(0,0,0,.6);
+      --g-pri:linear-gradient(135deg,#059669 0%,#0D9488 60%,#115E59 100%);
       color-scheme:dark;
     }
   }
   :root[data-theme="dark"]{
-    --bg:#07110C;--sf:#0F1C15;--sf2:#16271E;--sf3:#122019;
-    --ink:#ECF7F1;--mute:#8BA296;--ln:#1E3328;--ln2:#294436;
-    --pri:#34D399;--pri2:#6EE7B7;--pri3:#10B981;--pris:rgba(52,211,153,.14);--onpri:#042016;
-    --ok:#34D399;--onok:#042016;--oks:rgba(52,211,153,.14);
+    --bg:#060E0A;--sf:#0E1A14;--sf2:#15251D;--sf3:#111E18;
+    --ink:#EFF7F2;--mute:#8BA296;--ln:#1D3127;--ln2:#284235;
+    --pri:#34D399;--pri2:#6EE7B7;--pri3:#10B981;--pris:rgba(52,211,153,.14);--onpri:#031E14;
+    --ok:#34D399;--onok:#031E14;--oks:rgba(52,211,153,.14);
     --acc:#FBBF24;--accs:rgba(251,191,36,.15);
     --bad:#F87171;--bads:rgba(248,113,113,.15);
-    --sh-xs:0 1px 2px rgba(0,0,0,.35);
-    --sh-sm:0 6px 18px rgba(0,0,0,.35);
-    --sh-md:0 16px 34px rgba(0,0,0,.45);
-    --sh-up:0 -14px 36px rgba(0,0,0,.55);
-    --g-pri:linear-gradient(135deg,#059669 0%,#0D9488 60%,#0F766E 100%);
+    --sh-xs:0 1px 2px rgba(0,0,0,.4);
+    --sh-sm:0 8px 20px rgba(0,0,0,.38);
+    --sh-md:0 20px 42px rgba(0,0,0,.5);
+    --sh-up:0 -16px 38px rgba(0,0,0,.6);
+    --g-pri:linear-gradient(135deg,#059669 0%,#0D9488 60%,#115E59 100%);
     color-scheme:dark;
   }
 
@@ -80,12 +80,11 @@
   .nm{font-weight:700;line-height:1.35;font-size:14.5px}
   .mu{color:var(--mute);font-size:12px}
 
-  /* Header */
   header{
     display:flex;align-items:center;gap:6px;
     padding:9px 14px;padding-top:calc(9px + env(safe-area-inset-top,0px));
     background:color-mix(in srgb,var(--sf) 84%,transparent);
-    backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+    backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
     border-bottom:1px solid var(--ln);
     position:sticky;top:0;z-index:10;
   }
@@ -102,7 +101,6 @@
     border-radius:999px;padding:5px 11px;font:700 11.5px 'Cairo',sans-serif;
     cursor:pointer;transition:all .15s ease;
   }
-  .btn-out:hover{filter:brightness(.97)}
 
   main{max-width:640px;margin:0 auto;padding:10px 14px 16px}
   .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}
@@ -113,22 +111,21 @@
     border-radius:999px;padding:4px 12px;font-weight:800;font-size:12px;white-space:nowrap;
   }
 
-  /* Welcome / Landing */
   .wel{min-height:100vh;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column}
   .top{
     position:relative;background:var(--g-pri);color:#fff;
-    padding:calc(24px + env(safe-area-inset-top,0px)) 20px 76px;
+    padding:calc(26px + env(safe-area-inset-top,0px)) 20px 78px;
     overflow:hidden;
   }
   .top::before{
-    content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+    content:"";position:absolute;width:320px;height:320px;border-radius:50%;
     background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);
-    inset:-120px auto auto -80px;pointer-events:none;
+    inset:-130px auto auto -80px;pointer-events:none;
   }
   .top::after{
-    content:"";position:absolute;inset:auto -70px -120px auto;
-    width:250px;height:250px;border-radius:50%;
-    border:36px solid rgba(255,255,255,.09);pointer-events:none;
+    content:"";position:absolute;inset:auto -70px -125px auto;
+    width:260px;height:260px;border-radius:50%;
+    border:38px solid rgba(255,255,255,.09);pointer-events:none;
   }
   .top .lang{
     position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;
@@ -136,9 +133,9 @@
     border:1px solid rgba(255,255,255,.25);color:#fff;z-index:2;
   }
   .mark{
-    width:58px;height:58px;padding:10px;border-radius:18px;
+    width:60px;height:60px;padding:11px;border-radius:19px;
     background:#fff;color:#047857;display:grid;place-items:center;
-    margin:8px 0 14px;box-shadow:0 12px 26px rgba(2,38,27,.35);
+    margin:6px 0 14px;box-shadow:0 14px 28px rgba(2,38,27,.38);
     position:relative;z-index:1;
   }
   .mark svg{width:100%;height:100%}
@@ -152,7 +149,7 @@
     position:relative;flex:1;margin:-36px auto 0;width:100%;
     background:var(--bg);border-radius:28px 28px 0 0;
     padding:22px 16px 28px;max-width:640px;
-    box-shadow:0 -8px 24px rgba(13,28,20,.06);
+    box-shadow:0 -8px 24px rgba(11,25,18,.06);
   }
   .q{font-weight:800;font-size:15.5px;margin:0 0 12px;color:var(--ink)}
   .role{
@@ -181,7 +178,6 @@
     border-radius:14px;padding:9px 12px;font-size:12px;
   }
 
-  /* Rows, Stats, Sales */
   .row{
     display:flex;align-items:center;gap:11px;background:var(--sf);
     border:1px solid var(--ln);border-radius:var(--r-lg);
@@ -221,7 +217,7 @@
   .srch{
     margin-bottom:10px;padding-inline-start:38px!important;
     border-color:var(--ln)!important;box-shadow:var(--sh-xs);
-    background:var(--sf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E64' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat right 12px center/16px;
+    background:var(--sf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C6F65' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat right 12px center/16px;
   }
   [dir=ltr] .srch{background-position:left 12px center}
   .empty{
@@ -235,7 +231,6 @@
   }
   .empty p{margin:4px 0 0}
 
-  /* Buttons */
   button.b{
     background:var(--pri);color:var(--onpri);border:0;border-radius:14px;
     padding:9px 15px;font:700 13.5px 'Cairo',sans-serif;cursor:pointer;
@@ -255,7 +250,7 @@
     margin:2px 0 14px;padding:12px;background:var(--pris);color:var(--pri);
     border:1.5px dashed color-mix(in srgb,var(--pri) 45%,transparent);box-shadow:none;
   }
-  button.b.big{padding:12px 16px;font-size:14.5px;margin-top:14px;border-radius:15px;width:100%;min-height:46px;box-shadow:0 8px 20px -6px rgba(5,122,85,.4)}
+  button.b.big{padding:12px 16px;font-size:14.5px;margin-top:14px;border-radius:15px;width:100%;min-height:46px;box-shadow:0 8px 20px -6px rgba(4,120,87,.4)}
 
   .scanbtn{
     display:flex;align-items:center;justify-content:center;gap:11px;width:100%;
@@ -279,7 +274,6 @@
   }
   .step button:last-child{background:var(--pri);color:var(--onpri);border-color:transparent}
 
-  /* Receipt */
   .receipt{
     background:var(--sf);border:1px solid var(--ln);
     padding:8px 16px 24px;border-radius:20px 20px 0 0;box-shadow:var(--sh-sm);
@@ -295,7 +289,6 @@
   .receipt .t{border-top:1.5px dashed var(--ln2);margin-top:8px;padding-top:10px;font-weight:800;font-size:16px}
   .tot{font-size:21px;font-weight:800;line-height:1.15;letter-spacing:-.015em}
 
-  /* Floating Bar & Bottom Nav */
   .bar{
     position:fixed;inset:auto 12px calc(68px + env(safe-area-inset-bottom,0px)) 12px;
     background:color-mix(in srgb,var(--sf) 92%,transparent);
@@ -326,7 +319,6 @@
   nav button svg{width:20px;height:20px}
   nav button.on{color:#fff;background:var(--g-pri);box-shadow:0 4px 12px rgba(4,120,87,.3)}
 
-  /* QR Poster & Tabs & Inputs */
   .poster{
     background:var(--sf);border:1px solid var(--ln);border-radius:24px;
     padding:20px 16px;text-align:center;margin-bottom:12px;box-shadow:var(--sh-sm);
@@ -369,7 +361,6 @@
   }
   @keyframes tin{from{opacity:0;transform:translateY(8px)}}
 
-  /* Scanner Overlay */
   #ov{
     position:fixed;inset:0;background:#030806;z-index:20;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
@@ -412,7 +403,6 @@
     border-radius:50%;width:38px;height:38px;cursor:pointer;z-index:2;
   }
 
-  /* Bottom Sheet */
   #sh{
     position:fixed;inset:0;background:rgba(3,8,6,.55);z-index:15;
     display:flex;align-items:flex-end;animation:fd .15s;backdrop-filter:blur(4px);
@@ -431,7 +421,6 @@
   .card>.tot{color:var(--pri)}
   .big{width:100%;height:185px;object-fit:cover;border-radius:18px;background:var(--sf2);border:1px solid var(--ln);margin-bottom:12px}
 
-  /* Auth & Gate */
   .gate-ic{
     width:58px;height:58px;margin:0 auto 10px;border-radius:18px;
     display:grid;place-items:center;color:#fff;background:var(--g-pri);
@@ -448,18 +437,18 @@
   .auth-wrap{max-width:520px;margin:4px auto 22px;padding:0 2px}
   .auth-back{border:0;background:transparent;color:var(--mute);font:700 13px 'Cairo',sans-serif;padding:6px 4px;cursor:pointer;transition:color .12s}
   .auth-back:hover{color:var(--pri)}
-  .auth-brand{text-align:center;padding:12px 10px 18px}
+  .auth-brand{text-align:center;padding:12px 10px 16px}
   .auth-brand .gate-ic{width:62px;height:62px;border-radius:20px}
   .auth-kicker{display:block;color:var(--pri);font-size:11px;font-weight:800;letter-spacing:1.8px}
   .auth-brand h2{margin:6px 0;font-size:20px}
   .auth-brand p{color:var(--mute);margin:4px 0;font-size:12.5px}
-  .auth-tags{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:11px}
+  .auth-tags{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
   .auth-tags span{
     font-size:11px;font-weight:700;background:var(--pris);color:var(--pri);
     border:1px solid color-mix(in srgb,var(--pri) 18%,transparent);
     border-radius:999px;padding:3px 10px;
   }
-  .auth-panel{border:1px solid var(--ln);padding:16px!important}
+  .auth-panel{border:1px solid var(--ln);padding:16px!important;box-shadow:var(--sh-md)}
   .auth-role{
     display:flex;align-items:center;gap:10px;background:var(--sf2);
     border:1px solid var(--ln);border-radius:15px;padding:10px 12px;margin-bottom:12px;
@@ -475,7 +464,12 @@
     margin-inline-start:auto;border:1px solid var(--ln2);background:var(--sf);
     color:var(--pri);border-radius:999px;padding:4px 11px;font:700 11px 'Cairo',sans-serif;cursor:pointer;
   }
-  .auth-submit{margin-top:8px!important}
+  .auth-link-btn{
+    border:0;background:none;color:var(--pri);font:700 12px 'Cairo',sans-serif;
+    cursor:pointer;padding:6px 2px;text-decoration:underline;text-underline-offset:3px;
+  }
+  .auth-actions-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+  .auth-submit{margin-top:10px!important}
   .auth-foot{text-align:center;color:var(--mute);font-size:11.5px;margin:10px 0 0;line-height:1.5}
   .auth-wrap .gate-card .fld input{min-height:44px}
 
@@ -504,9 +498,9 @@ const APP_BASE_URL='https://yasienabuali92-web.github.io/salati/';
 const T={ar:{app:'سلّتي',gateT:'بوابة المتجر',gateS:'سجّل دخولك لإدارة المنتجات والكاشير',tag:'مسح ذكي وفاتورة فورية',cashier:'الكاشير',sales:'مبيعات اليوم',tx:'عملية',search:'ابحث عن منتج',received:'المبلغ المستلم',change:'الباقي',cash:'نقداً',card:'بطاقة',complete:'إتمام',clear:'إفراغ',scanCust:'امسح باركود المنتج أو QR الزبون',sold:'تم البيع',showQR:'أرِ هذا الرمز للكاشير',share:'مشاركة',nopos:'امسح أول منتج للفاتورة',shopAt:'تتسوّق من',items:'منتج',offers:'عروض',low:'كمية قليلة',home:'تغيير الدور',welcome:'مرحباً بكم في تطبيق سلتي',who:'هل أنت متجر أم متسوّق؟',imStore:'أنا متجر',storeD:'أدير منتجاتي وعروضي',imShop:'أنا متسوّق',shopD:'أمسح المنتجات وأتابع فاتورتي',login:'تسجيل الدخول',reg:'متجر جديد',sname:'اسم المتجر',cur:'العملة',scode:'رمز المتجر',snf:'المتجر غير موجود',err:'حدث خطأ، حاول مرة أخرى',enterT:'ادخل إلى المتجر',scanQR:'امسح QR الخاص بالمتجر',orCode:'أو اكتب رمز المتجر',enter:'دخول',prods:'المنتجات',myqr:'QR المتجر',logout:'الخروج من المتجر',link:'رابط صفحة الموقع (يفتح الموقع والمتجر مباشرة عند مسح QR)',qrH:'امسح الرمز لفتح الموقع والدخول إلى المتجر مباشرة',print:'طباعة',cart:'السلة',inv:'فواتيري',total:'الإجمالي',sub:'قبل الخصم',sav:'التوفير',done:'إنهاء وحفظ',emptyc:'السلة فارغة. امسح باركود أول منتج.',scan:'امسح الباركود',add:'إضافة والمسح التالي',rem:'إزالة من السلة',close:'إغلاق',nf:'',left:'المتوفر',out:'',offer:(n,p)=>`اشترِ ${n} أو أكثر واحصل على خصم ${p}%`,typec:'أو اكتب رقم الباركود',nocam:'الكاميرا غير متاحة هنا، اكتب الرقم.',camHttps:'الكاميرا تحتاج رابط آمن (https). افتح التطبيق من رابط https وليس كملف.',camDenied:'تم رفض إذن الكاميرا. اسمح للكاميرا من إعدادات المتصفح ثم أعد المحاولة.',camNone:'لا توجد كاميرا على هذا الجهاز.',camBusy:'الكاميرا مستخدمة من تطبيق آخر. أغلقه وحاول مجدداً.',scanning:'وجّه الكاميرا نحو الباركود',emptyi:'لا توجد فواتير محفوظة بعد.',saved:'تم حفظ الفاتورة',addp:'إضافة منتج',edit:'تعديل المنتج',code:'الباركود',name:'اسم المنتج',size:'الحجم / الوزن',stock:'الكمية المتوفرة (اختياري)',price:'السعر',photo:'صورة المنتج',offN:'عرض: عدد القطع',offP:'نسبة الخصم %',save:'حفظ',del:'حذف',nop:'لا توجد منتجات. أضف أول منتج.',inCart:'في السلة',del2:'حذف الفاتورة',scanfill:'مسح',dup:'الباركود موجود مسبقاً',req:'البيانات المطلوبة ناقصة أو الباركود فيه رموز غير مسموحة',date:'ar',subInactive:'اشتراك المتجر غير فعّال أو منتهٍ. يرجى تفعيل الاشتراك الشهري للمتابعة.'},
 en:{app:'Saltati',gateT:'Store portal',gateS:'Sign in to manage products and cashier',tag:'Smart scan & instant bill',cashier:'Cashier',sales:'Today’s sales',tx:'sales',search:'Search products',received:'Amount received',change:'Change',cash:'Cash',card:'Card',complete:'Complete',clear:'Clear',scanCust:'Scan product barcode or customer QR',sold:'Sale completed',showQR:'Show this code to the cashier',share:'Share',nopos:'Scan the first product',shopAt:'Shopping at',items:'items',offers:'Offers',low:'Low stock',home:'Switch role',welcome:'Welcome to Saltati',who:'Are you a store or a shopper?',imStore:'I’m a store',storeD:'Manage my products and offers',imShop:'I’m a shopper',shopD:'Scan products and track my bill',login:'Log in',reg:'New store',sname:'Store name',cur:'Currency',scode:'Store code',snf:'Store not found',err:'Something went wrong, try again',enterT:'Enter a store',scanQR:'Scan the store’s QR',orCode:'Or type the store code',enter:'Enter',prods:'Products',myqr:'Store QR',logout:'Exit store',link:'Website URL (opens the site & store directly when scanning QR)',qrH:'Scan to open the website and enter the store directly',print:'Print',cart:'Cart',inv:'My receipts',total:'Total',sub:'Before discounts',sav:'You save',done:'Finish & save',emptyc:'Your cart is empty. Scan the first product.',scan:'Scan barcode',add:'Add & scan next',rem:'Remove from cart',close:'Close',nf:'',left:'In stock',out:'',offer:(n,p)=>`Buy ${n} or more and get ${p}% off`,typec:'Or type the barcode number',nocam:'Camera not available here. Type the number.',camHttps:'Camera needs a secure (https) link. Open the app from an https URL, not as a file.',camDenied:'Camera permission denied. Allow it in browser settings and try again.',camNone:'No camera found on this device.',camBusy:'Camera is in use by another app. Close it and try again.',scanning:'Point the camera at the barcode',emptyi:'No saved receipts yet.',saved:'Receipt saved',addp:'Add product',edit:'Edit product',code:'Barcode',name:'Product name',size:'Size / weight',stock:'Quantity in stock (optional)',price:'Price',photo:'Product photo',offN:'Offer: pieces',offP:'Discount %',save:'Save',del:'Delete',nop:'No products yet. Add the first one.',inCart:'In cart',del2:'Delete receipt',scanfill:'Scan',dup:'This barcode already exists',req:'Required data is missing or the barcode has invalid characters',date:'en',subInactive:'Store subscription is inactive or expired. Please activate your monthly plan to continue.'}};
 const LOGO=`<svg viewBox="0 0 64 64" fill="none"><path d="M12 18h6.2l3.4 18.5a3.5 3.5 0 003.45 2.85h16.3a3.5 3.5 0 003.4-2.72L51 23H20.6" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 23l2.2 11.5M34 23v11.5M43 23l-2.2 11.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="26.5" cy="47.5" r="3.6" fill="currentColor"/><circle cx="42.5" cy="47.5" r="3.6" fill="currentColor"/><line x1="10" y1="29" x2="54" y2="29" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round"/><circle cx="51" cy="14" r="3.2" fill="#F59E0B"/></svg>`;
-function authErr(e){const m=(e?.message||'').toLowerCase();if(m.includes('rate limit'))return 'تجاوزت حد إرسال الإيميلات. انتظر قليلاً أو فعّل SMTP مخصص في Supabase';if(m.includes('not authorized'))return 'هذا الإيميل غير مسموح به حالياً. فعّل SMTP مخصص في Supabase';if(m.includes('fetch')||m.includes('network'))return 'تعذّر الاتصال بالإنترنت';return 'خطأ: '+(e?.message||'تعذر إرسال كود التحقق')}
+function authErr(e){const m=(e?.message||'').toLowerCase();if(m.includes('invalid login credentials'))return 'البريد الإلكتروني أو كلمة المرور غير صحيحة';if(m.includes('rate limit'))return 'تجاوزت حد المحاولات. انتظر قليلاً أو فعّل SMTP مخصص في Supabase';if(m.includes('fetch')||m.includes('network'))return 'تعذّر الاتصال بالإنترنت';return 'خطأ: '+(e?.message||'تعذر إتمام العملية')}
 let D;try{D=JSON.parse(localStorage.getItem('saltati2')||'null')}catch(e){}
-D=D||{lang:'ar',view:'welcome',owner:'',shop:'',tab:'a',cart:[],invoices:[],auth:'login',role:'owner',authMode:'login',authEmail:'',authName:''};
+D=D||{lang:'ar',view:'welcome',owner:'',shop:'',tab:'a',cart:[],invoices:[],auth:'login',role:'owner',authMode:'login',authEmail:'',authName:'',authPass:''};
 let S=null,P=[],curP=null,editing='',curImg='',stream,timer,curUser=null;
 const $=s=>document.querySelector(s),t=k=>T[D.lang][k],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const save=()=>{try{localStorage.setItem('saltati2',JSON.stringify(D))}catch(e){}};
@@ -529,9 +523,8 @@ function isAvailableForShopper(p){
 
 function buildStoreQrUrl(storeCode,customLink){
   const rawBase=(customLink||APP_BASE_URL||location.href).split('#')[0].trim();
-  const base=rawBase.endsWith('/')?rawBase:(rawBase+'/#');
-  const sep=rawBase.endsWith('/')?'#':'#';
-  return `${base}${sep}${encodeURIComponent(String(storeCode||'').toLowerCase())}`.replace('##','#');
+  const base=rawBase.endsWith('/')?rawBase:(rawBase+'/');
+  return `${base}#${encodeURIComponent(String(storeCode||'').toLowerCase())}`;
 }
 
 function mapRowToProd(r){
@@ -638,29 +631,83 @@ function render(){
  $('#seg').innerHTML=D.view==='welcome'?'':`<button onclick="go('welcome')">${t('home')}</button>`;
  $('#bar').innerHTML='';$('#nav').style.display='none';
  ({welcome:vWelcome,auth:vAuth,owner:vOwner,enter:vEnter,shop:vShop})[D.view]()}
-function vWelcome(){$('#m').innerHTML=`<div class="wel"><div class="top"><button class="lang" onclick="setLang()">${D.lang==='ar'?'EN':'عربي'}</button><div class="mark">${LOGO}</div><div class="brand-sub">✦ ${t('tag')}</div><h1>${t('welcome')}</h1></div><div class="sw"><p class="q">${t('who')}</p><button class="role" onclick="pick('owner')"><i>${IC.store}</i><span><b>${t('imStore')}</b><small>${t('storeD')}</small></span></button><button class="role" onclick="pick('shop')"><i>${IC.scan}</i><span><b>${t('imShop')}</b><small>${t('shopD')}</small></span></button><p class="mu c">متصل بقاعدة البيانات السحابية Supabase · اشتراكات المتاجر</p></div></div>`}
+function vWelcome(){$('#m').innerHTML=`<div class="wel"><div class="top"><button class="lang" onclick="setLang()">${D.lang==='ar'?'EN':'عربي'}</button><div class="mark">${LOGO}</div><div class="brand-sub">✦ ${t('tag')}</div><h1>${t('welcome')}</h1></div><div class="sw"><p class="q">${t('who')}</p><button class="role" onclick="pick('owner')"><i>${IC.store}</i><span><b>${t('imStore')}</b><small>${t('storeD')}</small></span></button><button class="role" onclick="pick('shop')"><i>${IC.scan}</i><span><b>${t('imShop')}</b><small>${t('shopD')}</small></span></button><p class="mu c">منصة سحابية متكاملة لإدارة المتاجر والاشتراكات والفواتير</p></div></div>`}
 function pick(r){D.role=r;D.authMode='login';save();go('auth')}
 function authBack(){go('welcome')}
+
 function vAuth(){
- const isStore=D.role==='owner',isReg=D.authMode==='reg';
+ const isStore=D.role==='owner';
+ const mode=D.authMode||'login';
+ const isReg=mode==='reg',isVerify=mode==='verify',isForgot=mode==='forgot',isReset=mode==='reset';
  const roleTitle=isStore?'أنا متجر':'أنا متسوّق',roleDesc=isStore?'إدارة المنتجات والمبيعات والاشتراكات':'مسح المنتجات ومتابعة الفواتير';
- $('#m').innerHTML=`<section class="auth-wrap"><button class="auth-back" onclick="authBack()">← رجوع لاختيار الدور</button><div class="auth-brand"><div class="gate-ic">${isStore?IC.store:IC.scan}</div><span class="auth-kicker">SALTATI · سلّتي</span><h2>${isStore?'دخول أصحاب المتاجر':'دخول المتسوقين'}</h2><p>سجّل باستخدام بريدك الإلكتروني فقط، بدون كلمة مرور</p><div class="auth-tags"><span>✉️ دخول بالبريد</span><span>☁️ مزامنة سحابية</span><span>⚡ سريع وسهل</span></div></div><div class="gate-card auth-panel"><div class="auth-role"><span class="auth-role-icon">${isStore?IC.store:IC.scan}</span><div><b>${roleTitle}</b><small>${roleDesc}</small></div><button class="auth-change" onclick="authBack()">تغيير</button></div><div class="tabs"><button class="${isReg?'':'on'}" onclick="setAuthMode('login')">تسجيل الدخول</button><button class="${isReg?'on':''}" onclick="setAuthMode('reg')">${isStore?'إنشاء متجر':'حساب جديد'}</button></div>${isReg&&isStore?`<label>اسم المتجر</label><div class="fld">${IC.store}<input id="a_n" autocomplete="organization" placeholder="مثلاً: متجر الورد" value="${esc(D.authName||'')}"></div>`:''}<label>البريد الإلكتروني</label><div class="fld">${IC.coin}<input id="a_email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" value="${esc(D.authEmail||'')}"></div>${D.authMode==='verify'?`<label>كود التحقق المرسل إلى بريدك</label><input id="a_otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل كود الإيميل" dir="ltr">`:''}<button class="b w big auth-submit" onclick="${D.authMode==='verify'?'verifyRoleEmail()':'sendRoleEmail()'}">${D.authMode==='verify'?'تأكيد البريد والدخول':'إرسال كود الدخول إلى الإيميل'}</button><p class="auth-foot">${D.authMode==='verify'?'افحص صندوق الوارد والرسائل غير المرغوب فيها (Spam).':'لن تحتاج إلى كلمة مرور. سنرسل لك رمز تحقق مؤقتاً إلى بريدك.'}</p><p id="role-auth-msg" class="auth-foot"></p></div></section>`;
+
+ let heading='تسجيل الدخول';
+ let subtext='أدخل بريدك الإلكتروني وكلمة المرور للدخول مباشرة';
+ if(isReg)heading=isStore?'إنشاء متجر جديد':'إنشاء حساب جديد';
+ if(isVerify)heading='تأكيد البريد الإلكتروني';
+ if(isForgot)heading='استعادة كلمة المرور';
+ if(isReset)heading='تعيين كلمة مرور جديدة';
+
+ let fieldsHtml='';
+ if(isReset){
+   fieldsHtml=`<label>كلمة المرور الجديدة (6 أحرف أو أكثر)</label><div class="fld">${IC.lock}<input id="a_new_pass" type="password" autocomplete="new-password" placeholder="••••••••"></div>`;
+ }else if(isVerify){
+   fieldsHtml=`<label>كود التحقق المرسل إلى بريدك (لمرة واحدة فقط)</label><input id="a_otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل رمز التحقق" dir="ltr">`;
+ }else if(isForgot){
+   fieldsHtml=`<label>البريد الإلكتروني لحسابك</label><div class="fld">${IC.mail}<input id="a_email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" value="${esc(D.authEmail||'')}"></div>`;
+ }else{
+   fieldsHtml=`
+     ${isReg&&isStore?`<label>اسم المتجر</label><div class="fld">${IC.store}<input id="a_n" autocomplete="organization" placeholder="مثلاً: متجر الورد" value="${esc(D.authName||'')}"></div>`:''}
+     <label>البريد الإلكتروني</label><div class="fld">${IC.mail}<input id="a_email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" value="${esc(D.authEmail||'')}"></div>
+     <label>كلمة المرور</label><div class="fld">${IC.lock}<input id="a_pass" type="password" autocomplete="${isReg?'new-password':'current-password'}" placeholder="••••••••"></div>
+   `;
+ }
+
+ let submitLabel='دخول';
+ let submitAction='loginWithPassword()';
+ if(isReg){submitLabel='إرسال كود التحقق وإنشاء الحساب';submitAction='startSignupWithOtp()'}
+ if(isVerify){submitLabel='تأكيد الكود وتفعيل الحساب';submitAction='verifySignupOtp()'}
+ if(isForgot){submitLabel='إرسال رابط استعادة كلمة المرور';submitAction='sendPasswordReset()'}
+ if(isReset){submitLabel='حفظ كلمة المرور الجديدة';submitAction='updateForgottenPassword()'}
+
+ $('#m').innerHTML=`
+  <section class="auth-wrap">
+    <button class="auth-back" onclick="authBack()">← رجوع لاختيار الدور</button>
+    <div class="auth-brand">
+      <div class="gate-ic">${isStore?IC.store:IC.scan}</div>
+      <span class="auth-kicker">SALTATI · سلّتي</span>
+      <h2>${heading}</h2>
+      <p>${subtext}</p>
+      <div class="auth-tags"><span>🔐 كلمة مرور</span><span>✉️ تحقق لمرة واحدة</span><span>☁️ مزامنة فورية</span></div>
+    </div>
+    <div class="gate-card auth-panel">
+      <div class="auth-role">
+        <span class="auth-role-icon">${isStore?IC.store:IC.scan}</span>
+        <div><b>${roleTitle}</b><small>${roleDesc}</small></div>
+        <button class="auth-change" onclick="authBack()">تغيير</button>
+      </div>
+      ${(!isVerify&&!isForgot&&!isReset)?`<div class="tabs"><button class="${!isReg?'on':''}" onclick="setAuthMode('login')">تسجيل الدخول</button><button class="${isReg?'on':''}" onclick="setAuthMode('reg')">${isStore?'إنشاء متجر':'حساب جديد'}</button></div>`:''}
+      ${fieldsHtml}
+      <button class="b w big auth-submit" onclick="${submitAction}">${submitLabel}</button>
+      <div class="auth-actions-row">
+        ${!isForgot&&!isReset&&!isVerify?`<button type="button" class="auth-link-btn" onclick="setAuthMode('forgot')">نسيت كلمة المرور؟</button>`:`<button type="button" class="auth-link-btn" onclick="setAuthMode('login')">العودة لتسجيل الدخول</button>`}
+        ${isVerify?`<button type="button" class="auth-link-btn" onclick="startSignupWithOtp()">إعادة إرسال الكود</button>`:''}
+      </div>
+      <p id="role-auth-msg" class="auth-foot"></p>
+    </div>
+  </section>`;
 }
-function setAuthMode(mode){D.authMode=mode;D.authIntent=mode;D.authEmail=$('#a_email')?.value||D.authEmail;D.authName=mode==='reg'?($('#a_n')?.value||D.authName):'';save();render()}
+
+function setAuthMode(mode){
+  D.authMode=mode;
+  D.authEmail=$('#a_email')?.value||D.authEmail;
+  D.authName=mode==='reg'?($('#a_n')?.value||D.authName):D.authName;
+  if($('#a_pass')?.value)D.authPass=$('#a_pass').value;
+  save();render();
+}
 function roleAuthMsg(msg,bad=true){const e=$('#role-auth-msg');if(e){e.textContent=msg;e.style.color=bad?'var(--bad)':'var(--ok)'}}
-async function sendRoleEmail(){
- const email=$('#a_email').value.trim().toLowerCase(),name=$('#a_n')?.value.trim()||'';
- if(!/^\S+@\S+\.\S+$/.test(email)){roleAuthMsg('أدخل بريد إلكتروني صحيح');return}
- if(D.authMode==='reg'&&D.role==='owner'&&!name){roleAuthMsg('اكتب اسم المتجر أولاً');return}
- D.authEmail=email;D.authName=name;D.authIntent=D.authMode;save();
- try{const{error}=await sbClient.auth.signInWithOtp({email,options:{shouldCreateUser:true,data:{role:D.role,store_name:name}}});if(error){roleAuthMsg(authErr(error));return}D.authMode='verify';save();render();roleAuthMsg('تم إرسال كود التحقق إلى بريدك. افحص الوارد وSpam.',false)}catch(e){roleAuthMsg('تعذر إرسال الإيميل. تأكد من إعداد Supabase والاتصال بالإنترنت.')}
-}
-async function verifyRoleEmail(){
- const email=D.authEmail||$('#a_email').value.trim().toLowerCase(),token=$('#a_otp').value.trim();
- if(token.length<6){roleAuthMsg('أدخل كود التحقق الذي وصلك بالإيميل');return}
- try{
-  const{data,error}=await sbClient.auth.verifyOtp({email,token,type:'email'});if(error){roleAuthMsg('الكود غير صحيح أو انتهت صلاحيته');return}
-  const user=data.user;if(!user){roleAuthMsg('لم يتم تأكيد الحساب، حاول مرة أخرى');return}
+
+async function completeAuthenticatedProfile(user,email,storeName){
   curUser=user;
   let{data:profile,error:profileErr}=await sbClient.from('profiles').select('*').eq('id',user.id).maybeSingle();
   if(profileErr){roleAuthMsg('تعذر قراءة ملف الحساب: '+profileErr.message);return}
@@ -670,13 +717,17 @@ async function verifyRoleEmail(){
       id:user.id,
       email,
       role:D.role,
-      store_name:D.authName||(email.split('@')[0]),
+      store_name:storeName||(email.split('@')[0]),
       store_code:code,
       subscription_status:'inactive'
     }).select().single();
-    if(upErr){roleAuthMsg('تم التحقق من البريد لكن حفظ المتجر فشل: '+upErr.message);return}
+    if(upErr){roleAuthMsg('تم التحقق لكن حفظ المتجر فشل: '+upErr.message);return}
     profile=ins;
+  }else if(storeName && !profile.store_name){
+    await sbClient.from('profiles').update({store_name:storeName}).eq('id',user.id);
+    profile.store_name=storeName;
   }
+
   const role=profile?.role||D.role;
   if(role==='owner'){
     if(!hasActiveSub(profile)){
@@ -689,12 +740,85 @@ async function verifyRoleEmail(){
       code='s'+Math.floor(1000+Math.random()*9000);
       await sbClient.from('profiles').update({store_code:code}).eq('id',user.id);
     }
-    D.owner=code;D.role='owner';D.authMode='login';save();await openOwner();
+    D.owner=code;D.role='owner';D.authMode='login';D.authPass='';save();await openOwner();
   }else{
-    D.role='shop';D.shop='';D.authMode='login';save();go('enter');
+    D.role='shop';D.shop='';D.authMode='login';D.authPass='';save();go('enter');
   }
- }catch(e){roleAuthMsg('حدث خطأ أثناء التحقق: '+(e?.message||'تأكد من إعداد Supabase'));}
 }
+
+async function loginWithPassword(){
+  const email=($('#a_email')?.value||'').trim().toLowerCase();
+  const password=($('#a_pass')?.value||'');
+  if(!/^\S+@\S+\.\S+$/.test(email)){roleAuthMsg('أدخل بريد إلكتروني صحيح');return}
+  if(password.length<6){roleAuthMsg('أدخل كلمة المرور (6 أحرف أو أكثر)');return}
+  D.authEmail=email;save();
+  try{
+    const{data,error}=await sbClient.auth.signInWithPassword({email,password});
+    if(error){roleAuthMsg(authErr(error));return}
+    if(!data?.user){roleAuthMsg('تعذر إتمام تسجيل الدخول');return}
+    await completeAuthenticatedProfile(data.user,email,'');
+  }catch(e){roleAuthMsg(authErr(e))}
+}
+
+async function startSignupWithOtp(){
+  const email=($('#a_email')?.value||D.authEmail||'').trim().toLowerCase();
+  const password=($('#a_pass')?.value||D.authPass||'');
+  const name=(D.authMode==='verify'?D.authName:($('#a_n')?.value||'')).trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){roleAuthMsg('أدخل بريد إلكتروني صحيح');return}
+  if(D.role==='owner'&&!name){roleAuthMsg('اكتب اسم المتجر أولاً');return}
+  if(password.length<6){roleAuthMsg('اختر كلمة مرور من 6 أحرف أو أكثر');return}
+  D.authEmail=email;D.authName=name;D.authPass=password;save();
+  try{
+    const{error}=await sbClient.auth.signInWithOtp({
+      email,
+      options:{shouldCreateUser:true,data:{role:D.role,store_name:name}}
+    });
+    if(error){roleAuthMsg(authErr(error));return}
+    D.authMode='verify';save();render();
+    roleAuthMsg('تم إرسال كود التحقق لمرة واحدة إلى بريدك. افحص الوارد وSpam.',false);
+  }catch(e){roleAuthMsg(authErr(e))}
+}
+
+async function verifySignupOtp(){
+  const email=(D.authEmail||'').trim().toLowerCase();
+  const token=($('#a_otp')?.value||'').trim();
+  const password=D.authPass||'';
+  if(token.length<6){roleAuthMsg('أدخل كود التحقق الذي وصلك بالإيميل');return}
+  try{
+    const{data,error}=await sbClient.auth.verifyOtp({email,token,type:'email'});
+    if(error){roleAuthMsg('الكود غير صحيح أو انتهت صلاحيته');return}
+    const user=data?.user;
+    if(!user){roleAuthMsg('لم يتم تأكيد الحساب، حاول مرة أخرى');return}
+    if(password.length>=6){
+      const{error:pwErr}=await sbClient.auth.updateUser({password});
+      if(pwErr){roleAuthMsg('تم تأكيد البريد لكن حفظ كلمة المرور فشل: '+pwErr.message);return}
+    }
+    await completeAuthenticatedProfile(user,email,D.authName);
+  }catch(e){roleAuthMsg(authErr(e))}
+}
+
+async function sendPasswordReset(){
+  const email=($('#a_email')?.value||'').trim().toLowerCase();
+  if(!/^\S+@\S+\.\S+$/.test(email)){roleAuthMsg('أدخل بريدك الإلكتروني أولاً');return}
+  D.authEmail=email;save();
+  try{
+    const{error}=await sbClient.auth.resetPasswordForEmail(email,{redirectTo:APP_BASE_URL});
+    if(error){roleAuthMsg(authErr(error));return}
+    roleAuthMsg('تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.',false);
+  }catch(e){roleAuthMsg(authErr(e))}
+}
+
+async function updateForgottenPassword(){
+  const newPass=($('#a_new_pass')?.value||'');
+  if(newPass.length<6){roleAuthMsg('كلمة المرور الجديدة يجب أن تكون 6 أحرف أو أكثر');return}
+  try{
+    const{error}=await sbClient.auth.updateUser({password:newPass});
+    if(error){roleAuthMsg(authErr(error));return}
+    D.authMode='login';save();render();
+    roleAuthMsg('تم تحديث كلمة المرور بنجاح. يمكنك الدخول الآن.',false);
+  }catch(e){roleAuthMsg(authErr(e))}
+}
+
 async function openOwner(){
  try{
   const{data:userData}=await sbClient.auth.getUser();
@@ -711,7 +835,7 @@ async function openOwner(){
   go('owner');
  }catch(e){showErr(e);go('welcome')}
 }
-async function logout(){try{await sbClient.auth.signOut()}catch(e){}curUser=null;D.owner='';D.shop='';S=null;D.authMode='login';save();go('welcome')}
+async function logout(){try{await sbClient.auth.signOut()}catch(e){}curUser=null;D.owner='';D.shop='';D.authPass='';S=null;D.authMode='login';save();go('welcome')}
 function vOwner(){nav([['a','prods'],['c','cashier'],['b','myqr']]);if(D.tab==='c')return vPos();
  if(D.tab==='b'){const c=D.owner,txt=buildStoreQrUrl(c,S.link);let q='';try{const g=qrcode(0,'M');g.addData(txt);g.make();q=g.createDataURL(8,2)}catch(e){}
   $('#m').innerHTML=`<div class="poster"><h2>${esc(S.name)}</h2><p class="mu">${t('qrH')}</p>${q?`<img class="qr" src="${q}" alt="QR">`:''}<div class="tot">${c.toUpperCase()}</div><div class="mu" style="margin-top:6px;word-break:break-all" dir="ltr">${esc(txt)}</div><button class="b o" style="margin:12px 0" onclick="print()">${t('print')}</button></div><label>${t('link')}</label><input id="lk" value="${esc(S.link||APP_BASE_URL)}" onchange="S.link=this.value.trim()||APP_BASE_URL;render()">`;return}
@@ -787,6 +911,16 @@ function nativeMsg(raw){try{const m=typeof raw==='string'?JSON.parse(raw):raw;if
 document.addEventListener('message',e=>nativeMsg(e.data));window.addEventListener('message',e=>nativeMsg(e.data));
 function closeScan(){scanSeq++;clearInterval(timer);if(zx){try{zx.reset()}catch(e){}zx=null}if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;$('#ov').hidden=true}
 function manual(){const c=$('#mi').value.trim();if(c){const cb=window._cb;closeScan();cb(c)}}
+
+sbClient.auth.onAuthStateChange((event)=>{
+  if(event==='PASSWORD_RECOVERY'){
+    D.authMode='reset';
+    if(!D.role)D.role='owner';
+    save();
+    go('auth');
+  }
+});
+
 (async()=>{$('#m').innerHTML='<div class="empty">…</div>';
  const h=location.hash.slice(1);if(h){enterStore(h);return}
  if(D.view==='shop'&&D.shop)enterStore(D.shop);else if(D.view==='owner'&&D.owner)openOwner();else{if(D.view!=='auth'&&D.view!=='enter')D.view='welcome';render()}})();
