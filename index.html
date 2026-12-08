@@ -501,7 +501,7 @@ const LOGO=`<svg viewBox="0 0 64 64" fill="none"><path d="M12 18h6.2l3.4 18.5a3.
 function authErr(e){const m=(e?.message||'').toLowerCase();if(m.includes('invalid login credentials'))return 'البريد الإلكتروني أو كلمة المرور غير صحيحة';if(m.includes('rate limit'))return 'تجاوزت حد المحاولات. انتظر قليلاً أو فعّل SMTP مخصص في Supabase';if(m.includes('fetch')||m.includes('network'))return 'تعذّر الاتصال بالإنترنت';return 'خطأ: '+(e?.message||'تعذر إتمام العملية')}
 let D;try{D=JSON.parse(localStorage.getItem('saltati2')||'null')}catch(e){}
 D=D||{lang:'ar',view:'welcome',owner:'',shop:'',tab:'a',cart:[],invoices:[],auth:'login',role:'owner',authMode:'login',authEmail:'',authName:'',authPass:''};
-let S=null,P=[],curP=null,editing='',curImg='',stream,timer,curUser=null,hwScan=false;
+let S=null,P=[],curP=null,editing='',curImg='',stream,timer,curUser=null;
 const $=s=>document.querySelector(s),t=k=>T[D.lang][k],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const save=()=>{try{localStorage.setItem('saltati2',JSON.stringify(D))}catch(e){}};
 const cur=()=>esc(S?.cur||'₪'),money=v=>(Math.round(v*100)/100).toFixed(2)+' '+cur();
@@ -863,7 +863,7 @@ function vShop(){nav([['a','cart'],['b','inv']]);
  let h=`<div class="hd"><div><div class="mu">${t('shopAt')}</div><h2>${esc(S.name)}</h2></div><span class="pill">${n} ${t('items')}</span></div>`;
  h+=c.length?`<div class="receipt">${c.map(l=>{const x=line(l);return`<div class="li">${thumb(x.p)}<div class="grow"><div class="nm">${esc(x.p.name)}</div><div class="mu">${esc(x.p.size)} · ${money(x.p.price)}</div>${x.d?`<span class="badge">−${money(x.d)}</span>`:''}</div><div class="rt"><b>${money(x.tot)}</b><div class="step"><button onclick="chg('${esc(l.p.code)}',-1)" aria-label="-">−</button><b>${l.q}</b><button onclick="chg('${esc(l.p.code)}',1)" aria-label="+">+</button></div></div></div>`}).join('')}<div class="l mu" style="margin-top:8px"><span>${t('sub')}</span><span>${money(Z.s)}</span></div>${Z.d?`<div class="l sv"><span>${t('sav')}</span><span>−${money(Z.d)}</span></div>`:''}</div>`:`<div class="empty">${IC.scan}<p>${t('emptyc')}</p></div>`;
  $('#m').innerHTML=h;
- $('#bar').innerHTML=`<div class="bar"><div><div class="grow"><div class="mu">${t('total')}</div><div class="tot">${money(Z.tot)}</div></div><button class="b sc" onclick="openScan(onCode)">${IC.scan}${t('scan')}</button>${c.length?`<button class="b ok" onclick="finish()">${t('done')}</button>`:''}</div></div>`}
+ $('#bar').innerHTML=`<div class="bar"><div><div class="grow"><div class="mu">${t('total')}</div><div class="tot">${money(Z.tot)}</div></div><button class="b sc" onclick="openScan(onCode)">${IC.scan}${t('scan')}</button>${c.length?`<button class="b ok" onclick="finishCart()">${t('done')}</button>`:''}</div></div>`}
 
 async function onCode(code){try{const p=await DB.prod(D.shop,code);if(!p)return;showProd(p)}catch(e){}}
 function showProd(p){if(!isAvailableForShopper(p))return;curP=p;const l=D.cart.find(x=>x.p.code===p.code);
@@ -875,7 +875,7 @@ function addPImpl(){const p=curP;if(!isAvailableForShopper(p))return;const l=D.c
 let addP=addPImpl;
 function remP(){D.cart=D.cart.filter(x=>x.p.code!==curP.code);save();closeSheet();render()}
 function chg(code,n){const l=D.cart.find(x=>x.p.code===code);if(!l)return;if(n>0&&l.p.stock!=null&&l.q>=l.p.stock)return;l.q+=n;if(l.q<1)D.cart=D.cart.filter(x=>x!==l);save();render()}
-function finish(){const Z=sums(D.cart),pl='SLT|'+D.shop+'|'+D.cart.map(l=>l.p.code+':'+l.q).join(',');D.invoices.unshift({id:Date.now(),store:S.name,cur:S.cur,date:new Date().toISOString(),lines:D.cart.map(l=>({q:l.q,snap:{name:l.p.name,size:l.p.size,price:l.p.price,n:l.p.n,pct:l.p.pct}})),...Z});D.cart=[];D.tab='b';save();render();showQR(pl)}
+function finishCart(){const Z=sums(D.cart),pl='SLT|'+D.shop+'|'+D.cart.map(l=>l.p.code+':'+l.q).join(',');D.invoices.unshift({id:Date.now(),store:S.name,cur:S.cur,date:new Date().toISOString(),lines:D.cart.map(l=>({q:l.q,snap:{name:l.p.name,size:l.p.size,price:l.p.price,n:l.p.n,pct:l.p.pct}})),...Z});D.cart=[];D.tab='b';save();render();showQR(pl)}
 function showQR(x){let q='';try{const g=qrcode(0,'L');g.addData(x);g.make();q=g.createDataURL(6,2)}catch(e){}$('#cd').innerHTML=`<div class="poster"><h2>${t('saved')}</h2><p class="mu">${t('showQR')}</p>${q?`<img class="qr" src="${q}" alt="QR">`:''}</div><button class="b o w" onclick="closeSheet()">${t('close')}</button>`;$('#sh').hidden=false}
 function showInv(id){showRec(D.invoices.find(x=>x.id===id),1)}
 function showRec(i,del){const m=v=>(Math.round(v*100)/100).toFixed(2)+' '+esc(i.cur||'₪');window._rt=i.store+'\n'+i.lines.map(l=>l.q+'× '+l.snap.name).join('\n')+'\n'+t('total')+': '+m(i.tot);
@@ -891,22 +891,23 @@ function posChg(c,n){const l=POS.find(x=>x.p.code===c);if(n>0&&l.p.stock!=null&&
 function posCodeImpl(c){if(c.startsWith('SLT|')){const a=c.split('|');if(a[1]!==D.owner){toast(t('snf'));return}a[2].split(',').forEach(z=>{const[k,q]=z.split(':'),p=P.find(x=>x.code===k);if(p)addPos(p,+q||1)});render();return}
  const p=P.find(x=>x.code===c);if(!p){toast(t('nf'));openScan(posCode);return}addPos(p,1);render();openScan(posCode)}
 let posCode=posCodeImpl;
-async function sell(method){if(!POS.length)return;const Z=sums(POS),rec={id:Date.now(),store:S.name,cur:S.cur,date:new Date().toISOString(),method,lines:POS.map(l=>({q:l.q,snap:{name:l.p.name,size:l.p.size,price:l.p.price,n:l.p.n,pct:l.p.pct}})),...Z};
+async function sellImpl(method){if(!POS.length)return;const Z=sums(POS),rec={id:Date.now(),store:S.name,cur:S.cur,date:new Date().toISOString(),method,lines:POS.map(l=>({q:l.q,snap:{name:l.p.name,size:l.p.size,price:l.p.price,n:l.p.n,pct:l.p.pct}})),...Z};
  lset('sales_'+D.owner,[rec,...SALES()]);
  try{for(const l of POS){const p=P.find(x=>x.code===l.p.code);if(p&&p.stock!=null){p.stock=Math.max(0,p.stock-l.q);await DB.setProd(D.owner,p)}}}catch(e){}
  POS=[];render();toast(t('sold'));showRec(rec,0)}
+let sell=sellImpl;
 function beep(){try{navigator.vibrate&&navigator.vibrate(60);const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=1100;o.connect(a.destination);o.start();setTimeout(()=>{o.stop();a.close()},90)}catch(e){}}
 async function openScan(cb){const ov=$('#ov');ov.hidden=false;window._cb=cb;let fired=false;const sid=++scanSeq;
  ov.innerHTML=`<video id="v" playsinline muted></video><div class="frame"><i></i></div><p id="sm">${t('scanning')}</p><div class="manual"><input id="mi" placeholder="${t('typec')}" onkeydown="if(event.key==='Enter')manual()"><button class="b" onclick="manual()">OK</button></div><button class="x" onclick="closeScan()" aria-label="${t('close')}">✕</button>`;
- const done=c=>{if(fired)return;fired=true;beep();closeScan();cb(c)};
+ const doneScan=c=>{if(fired)return;fired=true;beep();closeScan();cb(c)};
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return camFail('camHttps');
  let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})}
  catch(e){if(sid!==scanSeq)return;const n=e&&e.name;return camFail(n==='NotAllowedError'||n==='SecurityError'?'camDenied':n==='NotFoundError'||n==='OverconstrainedError'?'camNone':n==='NotReadableError'||n==='AbortError'?'camBusy':'nocam')}
  if(sid!==scanSeq||$('#ov').hidden||!$('#v')){st.getTracks().forEach(x=>x.stop());return}stream=st;
  const v=$('#v');v.setAttribute('autoplay','');v.srcObject=stream;try{await v.play()}catch(e){}
  let fmts=[];try{if('BarcodeDetector' in window)fmts=await BarcodeDetector.getSupportedFormats()}catch(e){}
- if(fmts.length){const bd=new BarcodeDetector({formats:fmts});timer=setInterval(async()=>{if(v.readyState<2)return;try{const r=await bd.detect(v);if(r.length)done(r[0].rawValue)}catch(e){}},250)}
- else if(window.ZXing){try{zx=new ZXing.BrowserMultiFormatReader();zx.decodeFromStream(stream,v,r=>{if(r)done(r.getText())}).catch(()=>camFail('nocam'))}catch(e){camFail('nocam')}}
+ if(fmts.length){const bd=new BarcodeDetector({formats:fmts});timer=setInterval(async()=>{if(v.readyState<2)return;try{const r=await bd.detect(v);if(r.length)doneScan(r[0].rawValue)}catch(e){}},250)}
+ else if(window.ZXing){try{zx=new ZXing.BrowserMultiFormatReader();zx.decodeFromStream(stream,v,r=>{if(r)doneScan(r.getText())}).catch(()=>camFail('nocam'))}catch(e){camFail('nocam')}}
  else camFail('nocam')}
 function camFail(k){if(window.ReactNativeWebView){closeScan();window.ReactNativeWebView.postMessage(JSON.stringify({type:'OPEN_SCANNER'}))}else{const m=$('#sm');if(m){m.textContent=t(k||'nocam');m.classList.add('camerr')}const i=$('#mi');if(i)i.focus()}}
 function nativeMsg(raw){try{const m=typeof raw==='string'?JSON.parse(raw):raw;if(m&&m.type==='BARCODE_SCANNED'&&m.value){const cb=window._cb;window._cb=null;if(cb)cb(String(m.value))}else if(m&&m.type==='SCAN_ERROR')toast(m.message||t('nocam'))}catch(_){}}
@@ -927,6 +928,8 @@ sbClient.auth.onAuthStateChange((event)=>{
  const h=location.hash.slice(1);if(h){enterStore(h);return}
  if(D.view==='shop'&&D.shop)enterStore(D.shop);else if(D.view==='owner'&&D.owner)openOwner();else{if(D.view!=='auth'&&D.view!=='enter')D.view='welcome';render()}})();
 </script>
+
+<!-- ===== إضافة سلّتي 1: التصميم الجديد + الماسح الإلكتروني ===== -->
 <style>
 @media screen{
 :root:root:root{
@@ -963,10 +966,9 @@ main h2{background:var(--g-txt);-webkit-background-clip:text;background-clip:tex
 <script>
 (()=>{
 let hw=false;try{hw=localStorage.getItem('sl_hw')==='1'}catch(e){}
-hwScan=hw;
 const btn=document.createElement('button');btn.id='hw';btn.className='lang';
 const paint=()=>{btn.textContent=D.lang==='ar'?'ماسح إلكتروني':'Scanner';btn.classList.toggle('on',hw);btn.setAttribute('aria-pressed',hw)};
-const setHw=v=>{hw=v;hwScan=v;try{localStorage.setItem('sl_hw',v?'1':'0')}catch(e){}paint()};
+const setHw=v=>{hw=v;try{localStorage.setItem('sl_hw',v?'1':'0')}catch(e){}paint()};
 btn.onclick=()=>{setHw(!hw);btn.blur();toast(hw?'وضع الماسح مفعّل: الكاميرا لن تفتح تلقائياً':'تم إيقاف وضع الماسح')};
 document.querySelector('#lg').before(btn);paint();
 document.querySelector('#lg').addEventListener('click',paint);
@@ -1013,6 +1015,124 @@ window.addEventListener('keydown',e=>{
   if(!buf){field=e.target.tagName==='INPUT'?e.target:null;before=field?field.value:''}
   buf+=c;last=now;
 },true);
+})();
+</script>
+
+<!-- ===== إضافة سلّتي 2: الإدارة، الديون، الجرد، الأصوات، الدرج، اللوجو ===== -->
+<style>
+header h1::before{content:""!important;width:34px!important;height:34px!important;-webkit-mask:none!important;mask:none!important;background:var(--logo) center/contain no-repeat!important}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px;margin-bottom:12px}
+.box button.b{margin-top:10px}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--ln)}
+</style>
+<script>
+(()=>{
+const SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#2B2FE0"/><stop offset="1" stop-color="#A21CEF"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><path d="M20 27c0-18 24-18 24 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M10 27h44l-5 24q-1 4-5 4H20q-4 0-5-4z" fill="#fff"/><path d="M21 34v14M27 34v14M30 34v14M37 34v14M43 34v14" stroke="#2B1B6B" stroke-width="2.4"/><path d="M13 41h38" stroke="#FB923C" stroke-width="3" stroke-linecap="round"/></svg>`;
+const URI='data:image/svg+xml,'+encodeURIComponent(SVG);
+document.documentElement.style.setProperty('--logo',`url("${URI}")`);
+const welcomeBase=vWelcome;vWelcome=()=>{welcomeBase();const m=$('.mark');if(m){m.style.padding=0;m.innerHTML=`<img src="${URI}" alt="سلّتي" style="width:100%">`}};
+
+/* الأصوات */
+let ac,snd=lget('snd')!==false;
+document.addEventListener('click',e=>{if(!snd||!e.target.closest('button'))return;try{
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;
+  o.frequency.setValueAtTime(620,n);o.frequency.exponentialRampToValueAtTime(940,n+.05);
+  g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.08);
+  o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.09)}catch(_){}},true);
+
+/* درج الكاش: نبضة ESC/POS عبر طابعة الإيصالات */
+const KICK=new Uint8Array([27,112,0,25,250]);
+async function drawer(type,ask){
+  try{
+    if(type==='serial'){
+      let p=(await navigator.serial.getPorts())[0];
+      if(!p){if(!ask)return;p=await navigator.serial.requestPort()}
+      await p.open({baudRate:+lget('baud')||9600});
+      try{const w=p.writable.getWriter();await w.write(KICK);w.releaseLock()}finally{await p.close()}
+    }else{
+      let d=(await navigator.usb.getDevices())[0];
+      if(!d){if(!ask)return;d=await navigator.usb.requestDevice({filters:[]})}
+      await d.open();
+      try{
+        if(!d.configuration)await d.selectConfiguration(1);
+        for(const i of d.configuration.interfaces){
+          const out=i.alternate.endpoints.find(x=>x.direction==='out'&&x.type==='bulk');
+          if(!out)continue;
+          await d.claimInterface(i.interfaceNumber);await d.transferOut(out.endpointNumber,KICK);return;
+        }
+        throw new Error('ليست طابعة');
+      }finally{await d.close()}
+    }
+  }catch(e){toast('تعذر فتح الدرج: '+e.message)}
+}
+const openDrawer=ask=>drawer(lget('drawer'),ask);
+window.slDrawer=t=>{if(t){lset('drawer',t)}if(!lget('drawer')){toast('اربط الدرج من صفحة الإدارة');return}openDrawer(true)};
+const saleBase=sell;sell=m=>{if(m==='cash'&&POS.length&&lget('drawer'))openDrawer(false);return saleBase(m)};
+const posBase=vPos;vPos=()=>{posBase();$('.hd')?.insertAdjacentHTML('afterend','<button class="b o w" onclick="slDrawer()">فتح درج الكاش</button>')};
+
+/* تبويب الإدارة */
+T.ar.mgr='الإدارة';T.en.mgr='Manage';IC.mgr=IC.user;
+const baseNav=nav;nav=l=>baseNav(D.view==='owner'?[...l,['m','mgr']]:l);
+let page='set',mgrUnlocked=false,debts=[],day,month;
+const ownerBase=vOwner;vOwner=()=>{if(D.tab!=='m'){mgrUnlocked=false;return ownerBase()}nav([['a','prods'],['c','cashier'],['b','myqr']]);mgr()};
+const getFieldVal=i=>($('#'+i)?.value||'').trim();
+const field=(i,l,v='',type='text')=>`<label>${l}</label><input id="${i}" type="${type}" value="${esc(v)}">`;
+const btn=(x,f,c='')=>`<button class="b w ${c}" onclick="${f}">${x}</button>`;
+const hash=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(D.owner+p)))].join('.');
+const pinKey=()=>'pin_'+D.owner;
+const checkPass=async p=>{const{data}=await sbClient.auth.getUser();const{error}=await sbClient.auth.signInWithPassword({email:data.user.email,password:p});return!error};
+
+async function mgr(){
+  if(lget(pinKey())&&!mgrUnlocked){$('#m').innerHTML=`<div class="box"><h2>صفحة مقفلة</h2>${field('pin','الرقم السري للمتجر','','password')}${btn('فتح','slUnlock()')}${field('ap','نسيته؟ اكتب كلمة مرور الحساب','','password')}${btn('إلغاء الرقم السري','slForgot()','o')}</div>`;return}
+  const tabs=`<div class="tabs">${[['set','الإعدادات'],['debt','الديون'],['rep','الجرد']].map(([k,n])=>`<button class="${page===k?'on':''}" onclick="slPage('${k}')">${n}</button>`).join('')}</div>`;
+  $('#m').innerHTML=tabs+'<div id="pg">…</div>';
+  const at=page,{data}=await sbClient.auth.getUser(),u=data?.user;
+  let rows=[],err;
+  if(at!=='set'){const r=await sbClient.from('saltati_debts').select('*').order('created_at',{ascending:false});rows=r.data||[];err=r.error}
+  const pg=$('#pg');if(!pg||page!==at||D.tab!=='m')return;
+  debts=rows;
+  const warn=err?`<div class="box">تعذر تحميل الديون. هل شغّلت ملف SQL؟<br><small dir="ltr">${esc(err.message)}</small></div>`:'';
+  if(at==='set'){
+    const md=u?.user_metadata||{};
+    pg.innerHTML=`<div class="box"><h2>الملف الشخصي</h2><p class="mu">${esc(u?.email)}</p>${field('pn','الاسم',md.full_name||'')}${field('ph','الهاتف',md.phone||'','tel')}${btn('حفظ الملف','slProfile()')}</div>
+    <div class="box"><h2>المتجر</h2>${field('sn','اسم المتجر',S.name)}${btn('حفظ الاسم','slName()')}</div>
+    <div class="box"><h2>كلمة مرور الحساب</h2>${field('op','الحالية','','password')}${field('np','الجديدة','','password')}${btn('تغيير','slPass()')}</div>
+    <div class="box"><h2>الرقم السري للمتجر</h2>${field('pin','4 أرقام أو أكثر (فارغ = إلغاء)','','password')}${btn('حفظ الرقم','slPin()')}</div>
+    <div class="box"><h2>درج الكاش</h2>${btn('ربط وتجربة USB',"slDrawer('usb')")}${btn('ربط وتجربة Serial / COM',"slDrawer('serial')",'o')}</div>
+    ${btn(snd?'إيقاف أصوات الأزرار':'تشغيل أصوات الأزرار','slSound()','o')}`;
+  }else if(at==='debt'){
+    pg.innerHTML=warn+`<div class="box">إجمالي المتبقي: <b>${money(debts.reduce((a,d)=>a+rest(d),0))}</b></div><input class="srch" placeholder="ابحث بالاسم أو الهاتف" oninput="document.querySelectorAll('[data-d]').forEach(r=>r.hidden=!r.dataset.d.includes(this.value.toLowerCase()))">${btn('+ تسجيل دين','slDebt()','add')}`+debts.map(d=>`<div class="row" style="cursor:pointer" data-d="${esc((d.name+' '+(d.phone||'')).toLowerCase())}" onclick="slDebt('${d.id}')"><div class="grow"><div class="nm">${esc(d.name)}</div><div class="mu">${new Date(d.created_at).toLocaleDateString('ar')} ${esc(d.note)}</div></div><b>${rest(d)>0?money(rest(d)):'مسدد'}</b></div>`).join('');
+  }else{
+    day=day||new Date().toLocaleDateString('en-CA');month=month||day.slice(0,7);
+    pg.innerHTML=warn+report('جرد اليوم','date',day,'slDay')+report('جرد الشهر','month',month,'slMonth');
+  }
+}
+const paid=d=>(d.payments||[]).reduce((a,p)=>a+p.a,0),rest=d=>Math.round((d.amount-paid(d))*100)/100;
+function report(title,type,v,fn){
+  const hit=x=>new Date(x).toLocaleDateString('en-CA').startsWith(v),s=SALES().filter(x=>hit(x.date)),sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+  const cash=sum(s.filter(x=>x.method==='cash'),x=>x.tot),got=sum(debts.flatMap(d=>d.payments||[]).filter(p=>hit(p.d)),p=>p.a);
+  return `<div class="box"><h2>${title}</h2><input type="${type}" value="${v}" onchange="${fn}(this.value)">`+[['عدد العمليات',s.length],['إجمالي المبيعات',money(sum(s,x=>x.tot))],['نقداً',money(cash)],['بطاقة',money(sum(s,x=>x.tot)-cash)],['الخصومات',money(sum(s,x=>x.d))],['ديون جديدة',money(sum(debts.filter(d=>hit(d.created_at)),d=>+d.amount))],['تحصيل ديون',money(got)]].map(([k,x])=>`<div class="kv"><span>${k}</span><b>${x}</b></div>`).join('')+'</div>';
+}
+const notifyResult=(error,msg='تم الحفظ')=>{if(error){showErr(error);return false}toast(msg);return true};
+Object.assign(window,{
+  slPage:k=>{page=k;render()},slDay:v=>{day=v;render()},slMonth:v=>{month=v;render()},
+  slSound:()=>{snd=!snd;lset('snd',snd);render()},
+  slUnlock:async()=>{if(await hash(getFieldVal('pin'))===lget(pinKey())){mgrUnlocked=true;render()}else toast('الرقم غير صحيح')},
+  slForgot:async()=>{if(await checkPass(getFieldVal('ap'))){lset(pinKey(),null);render()}else toast('كلمة المرور غير صحيحة')},
+  slPin:async()=>{const p=getFieldVal('pin');if(p&&!/^\d{4,}$/.test(p)){toast('4 أرقام على الأقل');return}lset(pinKey(),p?await hash(p):null);mgrUnlocked=true;toast('تم الحفظ')},
+  slProfile:async()=>notifyResult((await sbClient.auth.updateUser({data:{full_name:getFieldVal('pn'),phone:getFieldVal('ph')}})).error),
+  slName:async()=>{const n=getFieldVal('sn');if(!n)return;const{data,error}=await sbClient.from('profiles').update({store_name:n}).eq('store_code',D.owner).select();if(notifyResult(error||(!data?.length&&new Error('لم يتم التعديل')))){S.name=n;render()}},
+  slPass:async()=>{const n=getFieldVal('np');if(n.length<6){toast('6 أحرف على الأقل');return}if(!await checkPass(getFieldVal('op'))){toast('كلمة المرور الحالية غير صحيحة');return}notifyResult((await sbClient.auth.updateUser({password:n})).error)},
+  slDebt:id=>{const d=debts.find(x=>x.id===id)||{};$('#cd').innerHTML=`<h2>${id?'تعديل الدين':'دين جديد'}</h2>${field('dn','اسم الزبون',d.name)}${field('dp','الهاتف',d.phone,'tel')}${field('da','مبلغ الدين',d.amount,'number')}${field('dt','ملاحظة',d.note)}${btn('حفظ',`slSave('${id||''}')`)}${id?`<p>المدفوع: ${money(paid(d))} / المتبقي: ${money(rest(d))}</p>${(d.payments||[]).map(p=>`<div class="kv"><span>${new Date(p.d).toLocaleDateString('ar')}</span><b>${money(p.a)}</b></div>`).join('')}${field('dpay','دفعة جديدة','','number')}${btn('تسجيل دفعة',`slPay('${id}')`)}${btn('التراجع عن آخر دفعة',`slUndo('${id}')`,'o')}${btn('حذف الدين',`slDel('${id}')`,'d')}`:''}${btn('إغلاق','closeSheet()','o')}`;$('#sh').hidden=false},
+  slSave:async id=>{const row={name:getFieldVal('dn'),phone:getFieldVal('dp'),amount:+getFieldVal('da'),note:getFieldVal('dt')};if(!row.name||!(row.amount>0)){toast('أدخل الاسم والمبلغ');return}const q=sbClient.from('saltati_debts');await after((await(id?q.update(row).eq('id',id):q.insert(row))).error)},
+  slPay:async id=>{const d=debts.find(x=>x.id===id),a=+getFieldVal('dpay');if(!(a>0)||a>rest(d)){toast('مبلغ غير صحيح');return}await pays(id,[...(d.payments||[]),{a,d:new Date().toISOString()}])},
+  slUndo:async id=>await pays(id,(debts.find(x=>x.id===id)?.payments||[]).slice(0,-1)),
+  slDel:async id=>{if(confirm('حذف الدين نهائياً؟'))await after((await sbClient.from('saltati_debts').delete().eq('id',id)).error)}
+});
+async function pays(id,payments){await after((await sbClient.from('saltati_debts').update({payments}).eq('id',id)).error)}
+async function after(error){if(notifyResult(error)){closeSheet();await render()}}
+if(D.view==='welcome'||D.view==='auth')render();
 })();
 </script>
 </body></html>
