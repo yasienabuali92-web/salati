@@ -759,11 +759,17 @@ async function startSignupWithOtp(){
   if(password.length<6){roleAuthMsg('اختر كلمة مرور من 6 أحرف أو أكثر');return}
   D.authEmail=email;D.authName=name;D.authPass=password;save();
   try{
-    const{error}=await sbClient.auth.signInWithOtp({
+    await sbClient.auth.signOut();
+    const{data,error}=await sbClient.auth.signUp({
       email,
-      options:{shouldCreateUser:true,data:{role:D.role,store_name:name}}
+      password,
+      options:{data:{role:D.role,store_name:name}}
     });
     if(error){roleAuthMsg(authErr(error));return}
+    if(data?.session){
+      await completeAuthenticatedProfile(data.user,email,name);
+      return;
+    }
     D.authMode='verify';save();render();
     roleAuthMsg('تم إرسال كود التحقق لمرة واحدة إلى بريدك. افحص الوارد وSpam.',false);
   }catch(e){roleAuthMsg(authErr(e))}
@@ -772,17 +778,16 @@ async function startSignupWithOtp(){
 async function verifySignupOtp(){
   const email=(D.authEmail||'').trim().toLowerCase();
   const token=($('#a_otp')?.value||'').trim();
-  const password=D.authPass||'';
   if(token.length<6){roleAuthMsg('أدخل كود التحقق الذي وصلك بالإيميل');return}
   try{
-    const{data,error}=await sbClient.auth.verifyOtp({email,token,type:'email'});
+    const{data,error}=await sbClient.auth.verifyOtp({
+      email,
+      token,
+      type:'signup'
+    });
     if(error){roleAuthMsg('الكود غير صحيح أو انتهت صلاحيته');return}
-    const user=data?.user;
+    const user=data?.user||data?.session?.user;
     if(!user){roleAuthMsg('لم يتم تأكيد الحساب، حاول مرة أخرى');return}
-    if(password.length>=6){
-      const{error:pwErr}=await sbClient.auth.updateUser({password});
-      if(pwErr){roleAuthMsg('تم تأكيد البريد لكن حفظ كلمة المرور فشل: '+pwErr.message);return}
-    }
     await completeAuthenticatedProfile(user,email,D.authName);
   }catch(e){roleAuthMsg(authErr(e))}
 }
