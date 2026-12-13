@@ -495,8 +495,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script>
 const APP_BASE_URL='https://yasienabuali92-web.github.io/salati/';
-const T={ar:{app:'سلّتي',gateT:'بوابة المتجر',gateS:'سجّل دخولك لإدارة المنتجات والكاشير',tag:'مسح ذكي وفاتورة فورية',cashier:'الكاشير',sales:'مبيعات اليوم',tx:'عملية',search:'ابحث عن منتج',received:'المبلغ المستلم',change:'الباقي',cash:'نقداً',card:'بطاقة',complete:'إتمام',clear:'إفراغ',scanCust:'امسح باركود المنتج أو QR الزبون',sold:'تم البيع',showQR:'أرِ هذا الرمز للكاشير',share:'مشاركة',nopos:'امسح أول منتج للفاتورة',shopAt:'تتسوّق من',items:'منتج',offers:'عروض',low:'كمية قليلة',home:'تغيير الدور',welcome:'مرحباً بكم في تطبيق سلتي',who:'هل أنت متجر أم متسوّق؟',imStore:'أنا متجر',storeD:'أدير منتجاتي وعروضي',imShop:'أنا متسوّق',shopD:'أمسح المنتجات وأتابع فاتورتي',login:'تسجيل الدخول',reg:'متجر جديد',sname:'اسم المتجر',cur:'العملة',scode:'رمز المتجر',snf:'المتجر غير موجود',err:'حدث خطأ، حاول مرة أخرى',enterT:'ادخل إلى المتجر',scanQR:'امسح QR الخاص بالمتجر',orCode:'أو اكتب رمز المتجر',enter:'دخول',prods:'المنتجات',myqr:'QR المتجر',logout:'الخروج من المتجر',link:'رابط صفحة الموقع (يفتح الموقع والمتجر مباشرة عند مسح QR)',qrH:'امسح الرمز لفتح الموقع والدخول إلى المتجر مباشرة',print:'طباعة',cart:'السلة',inv:'فواتيري',total:'الإجمالي',sub:'قبل الخصم',sav:'التوفير',done:'إنهاء وحفظ',emptyc:'السلة فارغة. امسح باركود أول منتج.',scan:'امسح الباركود',add:'إضافة والمسح التالي',rem:'إزالة من السلة',close:'إغلاق',nf:'',left:'المتوفر',out:'',offer:(n,p)=>`اشترِ ${n} أو أكثر واحصل على خصم ${p}%`,typec:'أو اكتب رقم الباركود',nocam:'الكاميرا غير متاحة هنا، اكتب الرقم.',camHttps:'الكاميرا تحتاج رابط آمن (https). افتح التطبيق من رابط https وليس كملف.',camDenied:'تم رفض إذن الكاميرا. اسمح للكاميرا من إعدادات المتصفح ثم أعد المحاولة.',camNone:'لا توجد كاميرا على هذا الجهاز.',camBusy:'الكاميرا مستخدمة من تطبيق آخر. أغلقه وحاول مجدداً.',scanning:'وجّه الكاميرا نحو الباركود',emptyi:'لا توجد فواتير محفوظة بعد.',saved:'تم حفظ الفاتورة',addp:'إضافة منتج',edit:'تعديل المنتج',code:'الباركود',name:'اسم المنتج',size:'الحجم / الوزن',stock:'الكمية المتوفرة (اختياري)',price:'السعر',photo:'صورة المنتج',offN:'عرض: عدد القطع',offP:'نسبة الخصم %',save:'حفظ',del:'حذف',nop:'لا توجد منتجات. أضف أول منتج.',inCart:'في السلة',del2:'حذف الفاتورة',scanfill:'مسح',dup:'الباركود موجود مسبقاً',req:'البيانات المطلوبة ناقصة أو الباركود فيه رموز غير مسموحة',date:'ar',subInactive:'اشتراك المتجر غير فعّال أو منتهٍ. يرجى تفعيل الاشتراك الشهري للمتابعة.'},
-en:{app:'Saltati',gateT:'Store portal',gateS:'Sign in to manage products and cashier',tag:'Smart scan & instant bill',cashier:'Cashier',sales:'Today’s sales',tx:'sales',search:'Search products',received:'Amount received',change:'Change',cash:'Cash',card:'Card',complete:'Complete',clear:'Clear',scanCust:'Scan product barcode or customer QR',sold:'Sale completed',showQR:'Show this code to the cashier',share:'Share',nopos:'Scan the first product',shopAt:'Shopping at',items:'items',offers:'Offers',low:'Low stock',home:'Switch role',welcome:'Welcome to Saltati',who:'Are you a store or a shopper?',imStore:'I’m a store',storeD:'Manage my products and offers',imShop:'I’m a shopper',shopD:'Scan products and track my bill',login:'Log in',reg:'New store',sname:'Store name',cur:'Currency',scode:'Store code',snf:'Store not found',err:'Something went wrong, try again',enterT:'Enter a store',scanQR:'Scan the store’s QR',orCode:'Or type the store code',enter:'Enter',prods:'Products',myqr:'Store QR',logout:'Exit store',link:'Website URL (opens the site & store directly when scanning QR)',qrH:'Scan to open the website and enter the store directly',print:'Print',cart:'Cart',inv:'My receipts',total:'Total',sub:'Before discounts',sav:'You save',done:'Finish & save',emptyc:'Your cart is empty. Scan the first product.',scan:'Scan barcode',add:'Add & scan next',rem:'Remove from cart',close:'Close',nf:'',left:'In stock',out:'',offer:(n,p)=>`Buy ${n} or more and get ${p}% off`,typec:'Or type the barcode number',nocam:'Camera not available here. Type the number.',camHttps:'Camera needs a secure (https) link. Open the app from an https URL, not as a file.',camDenied:'Camera permission denied. Allow it in browser settings and try again.',camNone:'No camera found on this device.',camBusy:'Camera is in use by another app. Close it and try again.',scanning:'Point the camera at the barcode',emptyi:'No saved receipts yet.',saved:'Receipt saved',addp:'Add product',edit:'Edit product',code:'Barcode',name:'Product name',size:'Size / weight',stock:'Quantity in stock (optional)',price:'Price',photo:'Product photo',offN:'Offer: pieces',offP:'Discount %',save:'Save',del:'Delete',nop:'No products yet. Add the first one.',inCart:'In cart',del2:'Delete receipt',scanfill:'Scan',dup:'This barcode already exists',req:'Required data is missing or the barcode has invalid characters',date:'en',subInactive:'Store subscription is inactive or expired. Please activate your monthly plan to continue.'}};
+const T={ar:{app:'سلّتي',gateT:'بوابة المتجر',gateS:'سجّل دخولك لإدارة المنتجات والكاشير',tag:'مسح ذكي وفاتورة فورية',cashier:'الكاشير',sales:'مبيعات اليوم',tx:'عملية',search:'ابحث عن منتج',received:'المبلغ المستلم',change:'الباقي',cash:'نقداً',card:'بطاقة',complete:'إتمام',clear:'إفراغ',scanCust:'امسح باركود المنتج أو QR الزبون',sold:'تم البيع',showQR:'أرِ هذا الرمز للكاشير',share:'مشاركة',nopos:'امسح أول منتج للفاتورة',shopAt:'تتسوّق من',items:'منتج',offers:'عروض',low:'كمية قليلة',home:'تغيير الدور',welcome:'مرحباً بكم في تطبيق سلتي',who:'هل أنت متجر أم متسوّق؟',imStore:'أنا متجر',storeD:'أدير منتجاتي وعروضي',imShop:'أنا متسوّق',shopD:'أمسح المنتجات وأتابع فاتورتي',login:'تسجيل الدخول',reg:'متجر جديد',sname:'اسم المتجر',cur:'العملة',scode:'رمز المتجر',snf:'المتجر غير موجود',err:'حدث خطأ، حاول مرة أخرى',enterT:'ادخل إلى المتجر',scanQR:'امسح QR الخاص بالمتجر',orCode:'أو اكتب رمز المتجر',enter:'دخول',prods:'المنتجات',myqr:'QR المتجر',logout:'الخروج من المتجر',link:'رابط صفحة الموقع (يفتح الموقع والمتجر مباشرة عند مسح QR)',qrH:'امسح الرمز لفتح الموقع والدخول إلى المتجر مباشرة',print:'طباعة',cart:'السلة',inv:'فواتيري',total:'الإجمالي',sub:'قبل الخصم',sav:'التوفير',done:'إنهاء وحفظ',emptyc:'السلة فارغة. امسح باركود أول منتج.',scan:'امسح الباركود',add:'إضافة والمسح التالي',rem:'إزالة من السلة',close:'إغلاق',nf:'',left:'المتوفر',out:'',offer:(n,p)=>`اشترِ ${n} أو أكثر واحصل على خصم ${p}%`,typec:'أو اكتب رقم الباركود',nocam:'الكاميرا غير متاحة هنا، اكتب الرقم.',camHttps:'الكاميرا تحتاج رابط آمن (https). افتح التطبيق من رابط https وليس كملف.',camDenied:'تم رفض إذن الكاميرا. اسمح للكاميرا من إعدادات المتصفح ثم أعد المحاولة.',camNone:'لا توجد كاميرا على هذا الجهاز.',camBusy:'الكاميرا مستخدمة من تطبيق آخر. أغلقه وحاول مجدداً.',scanning:'وجّه الكاميرا نحو الباركود',emptyi:'لا توجد فواتير محفوظة بعد.',saved:'تم حفظ الفاتورة',addp:'إضافة منتج',edit:'تعديل المنتج',code:'الباركود',name:'اسم المنتج',size:'الحجم / الوزن',stock:'الكمية المتوفرة (اختياري)',price:'السعر',photo:'صورة المنتج',offN:'عرض: عدد القطع',offP:'نسبة الخصم %',save:'حفظ',del:'حذف',nop:'لا توجد منتجات. أضف أول منتج.',inCart:'في السلة',del2:'حذف الفاتورة',scanfill:'مسح',dup:'الباركود موجود مسبقاً',req:'البيانات المطلوبة ناقصة أو الباركود فيه رموز غير مسموحة',date:'ar'},
+en:{app:'Saltati',gateT:'Store portal',gateS:'Sign in to manage products and cashier',tag:'Smart scan & instant bill',cashier:'Cashier',sales:'Today’s sales',tx:'sales',search:'Search products',received:'Amount received',change:'Change',cash:'Cash',card:'Card',complete:'Complete',clear:'Clear',scanCust:'Scan product barcode or customer QR',sold:'Sale completed',showQR:'Show this code to the cashier',share:'Share',nopos:'Scan the first product',shopAt:'Shopping at',items:'items',offers:'Offers',low:'Low stock',home:'Switch role',welcome:'Welcome to Saltati',who:'Are you a store or a shopper?',imStore:'I’m a store',storeD:'Manage my products and offers',imShop:'I’m a shopper',shopD:'Scan products and track my bill',login:'Log in',reg:'New store',sname:'Store name',cur:'Currency',scode:'Store code',snf:'Store not found',err:'Something went wrong, try again',enterT:'Enter a store',scanQR:'Scan the store’s QR',orCode:'Or type the store code',enter:'Enter',prods:'Products',myqr:'Store QR',logout:'Exit store',link:'Website URL (opens the site & store directly when scanning QR)',qrH:'Scan to open the website and enter the store directly',print:'Print',cart:'Cart',inv:'My receipts',total:'Total',sub:'Before discounts',sav:'You save',done:'Finish & save',emptyc:'Your cart is empty. Scan the first product.',scan:'Scan barcode',add:'Add & scan next',rem:'Remove from cart',close:'Close',nf:'',left:'In stock',out:'',offer:(n,p)=>`Buy ${n} or more and get ${p}% off`,typec:'Or type the barcode number',nocam:'Camera not available here. Type the number.',camHttps:'Camera needs a secure (https) link. Open the app from an https URL, not as a file.',camDenied:'Camera permission denied. Allow it in browser settings and try again.',camNone:'No camera found on this device.',camBusy:'Camera is in use by another app. Close it and try again.',scanning:'Point the camera at the barcode',emptyi:'No saved receipts yet.',saved:'Receipt saved',addp:'Add product',edit:'Edit product',code:'Barcode',name:'Product name',size:'Size / weight',stock:'Quantity in stock (optional)',price:'Price',photo:'Product photo',offN:'Offer: pieces',offP:'Discount %',save:'Save',del:'Delete',nop:'No products yet. Add the first one.',inCart:'In cart',del2:'Delete receipt',scanfill:'Scan',dup:'This barcode already exists',req:'Required data is missing or the barcode has invalid characters',date:'en'}};
 const LOGO=`<svg viewBox="0 0 64 64" fill="none"><path d="M12 18h6.2l3.4 18.5a3.5 3.5 0 003.45 2.85h16.3a3.5 3.5 0 003.4-2.72L51 23H20.6" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 23l2.2 11.5M34 23v11.5M43 23l-2.2 11.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="26.5" cy="47.5" r="3.6" fill="currentColor"/><circle cx="42.5" cy="47.5" r="3.6" fill="currentColor"/><line x1="10" y1="29" x2="54" y2="29" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round"/><circle cx="51" cy="14" r="3.2" fill="#F59E0B"/></svg>`;
 function authErr(e){const m=(e?.message||'').toLowerCase();if(m.includes('invalid login credentials'))return 'البريد الإلكتروني أو كلمة المرور غير صحيحة';if(m.includes('rate limit'))return 'تجاوزت حد المحاولات. انتظر قليلاً أو فعّل SMTP مخصص في Supabase';if(m.includes('fetch')||m.includes('network'))return 'تعذّر الاتصال بالإنترنت';return 'خطأ: '+(e?.message||'تعذر إتمام العملية')}
 let D;try{D=JSON.parse(localStorage.getItem('saltati2')||'null')}catch(e){}
@@ -508,11 +508,8 @@ const cur=()=>esc(S?.cur||'₪'),money=v=>(Math.round(v*100)/100).toFixed(2)+' '
 const lget=k=>{try{return JSON.parse(localStorage.getItem('sl_'+k))}catch(e){return null}},lset=(k,v)=>{try{localStorage.setItem('sl_'+k,JSON.stringify(v))}catch(e){}};
 function showErr(e){const m=e&&(e.message||e.error_description)||'';toast(m?t('err')+': '+m:t('err'));console.error('Saltati:',e)}
 
-function hasActiveSub(prof){
-  if(!prof)return false;
-  if(prof.subscription_status!=='active')return false;
-  if(!prof.subscription_ends_at)return false;
-  return new Date(prof.subscription_ends_at).getTime()>Date.now();
+function hasActiveSub(){
+  return true;
 }
 
 function isAvailableForShopper(p){
@@ -552,9 +549,7 @@ const DB={
     cur:'₪',
     ownerEmail:data.email||'',
     ownerId:data.id,
-    link:APP_BASE_URL,
-    subStatus:data.subscription_status||'inactive',
-    subEndsAt:data.subscription_ends_at||null
+    link:APP_BASE_URL
   };
  },
  async setStore(c,v){
@@ -583,7 +578,7 @@ const DB={
  },
  async setProd(c,p){
   const st=await this.store(c);
-  const ownerId=st?.ownerId||curUser?.id;
+  const ownerId=curUser?.id||st?.ownerId;
   if(!ownerId)throw new Error('Missing owner_id');
   const existing=await this.prodOwner(c,editing||p.code);
   const payload={
@@ -610,7 +605,7 @@ const DB={
  },
  async delProd(c,b){
   const st=await this.store(c);
-  const ownerId=st?.ownerId||curUser?.id;
+  const ownerId=curUser?.id||st?.ownerId;
   if(!ownerId)return;
   const item=await this.prodOwner(c,b);
   if(item?.id){
@@ -631,7 +626,7 @@ function render(){
  $('#seg').innerHTML=D.view==='welcome'?'':`<button onclick="go('welcome')">${t('home')}</button>`;
  $('#bar').innerHTML='';$('#nav').style.display='none';
  ({welcome:vWelcome,auth:vAuth,owner:vOwner,enter:vEnter,shop:vShop})[D.view]()}
-function vWelcome(){$('#m').innerHTML=`<div class="wel"><div class="top"><button class="lang" onclick="setLang()">${D.lang==='ar'?'EN':'عربي'}</button><div class="mark">${LOGO}</div><div class="brand-sub">✦ ${t('tag')}</div><h1>${t('welcome')}</h1></div><div class="sw"><p class="q">${t('who')}</p><button class="role" onclick="pick('owner')"><i>${IC.store}</i><span><b>${t('imStore')}</b><small>${t('storeD')}</small></span></button><button class="role" onclick="pick('shop')"><i>${IC.scan}</i><span><b>${t('imShop')}</b><small>${t('shopD')}</small></span></button><p class="mu c">منصة سحابية متكاملة لإدارة المتاجر والاشتراكات والفواتير</p></div></div>`}
+function vWelcome(){$('#m').innerHTML=`<div class="wel"><div class="top"><button class="lang" onclick="setLang()">${D.lang==='ar'?'EN':'عربي'}</button><div class="mark">${LOGO}</div><div class="brand-sub">✦ ${t('tag')}</div><h1>${t('welcome')}</h1></div><div class="sw"><p class="q">${t('who')}</p><button class="role" onclick="pick('owner')"><i>${IC.store}</i><span><b>${t('imStore')}</b><small>${t('storeD')}</small></span></button><button class="role" onclick="pick('shop')"><i>${IC.scan}</i><span><b>${t('imShop')}</b><small>${t('shopD')}</small></span></button><p class="mu c">منصة سحابية متكاملة لإدارة المتاجر والمبيعات والفواتير</p></div></div>`}
 function pick(r){D.role=r;D.authMode='login';save();go('auth')}
 function authBack(){go('welcome')}
 
@@ -639,7 +634,7 @@ function vAuth(){
  const isStore=D.role==='owner';
  const mode=D.authMode||'login';
  const isReg=mode==='reg',isVerify=mode==='verify',isForgot=mode==='forgot',isReset=mode==='reset';
- const roleTitle=isStore?'أنا متجر':'أنا متسوّق',roleDesc=isStore?'إدارة المنتجات والمبيعات والاشتراكات':'مسح المنتجات ومتابعة الفواتير';
+ const roleTitle=isStore?'أنا متجر':'أنا متسوّق',roleDesc=isStore?'إدارة المنتجات والمبيعات والديون':'مسح المنتجات ومتابعة الفواتير';
 
  let heading='تسجيل الدخول';
  let subtext='أدخل بريدك الإلكتروني وكلمة المرور للدخول مباشرة';
@@ -719,7 +714,7 @@ async function completeAuthenticatedProfile(user,email,storeName){
       role:D.role,
       store_name:storeName||(email.split('@')[0]),
       store_code:code,
-      subscription_status:'inactive'
+      subscription_status:'active'
     }).select().single();
     if(upErr){roleAuthMsg('تم التحقق لكن حفظ المتجر فشل: '+upErr.message);return}
     profile=ins;
@@ -730,11 +725,6 @@ async function completeAuthenticatedProfile(user,email,storeName){
 
   const role=profile?.role||D.role;
   if(role==='owner'){
-    if(!hasActiveSub(profile)){
-      const exp=profile.subscription_ends_at?new Date(profile.subscription_ends_at).toLocaleDateString('ar'):'غير محدد';
-      roleAuthMsg(`${t('subInactive')} (الحالة: ${profile.subscription_status||'inactive'} · الانتهاء: ${exp})`);
-      return;
-    }
     let code=profile.store_code;
     if(!code){
       code='s'+Math.floor(1000+Math.random()*9000);
@@ -825,12 +815,6 @@ async function openOwner(){
   if(userData?.user)curUser=userData.user;
   S=await DB.store(D.owner);
   if(!S){D.owner='';go('auth');return}
-  if(!hasActiveSub({subscription_status:S.subStatus,subscription_ends_at:S.subEndsAt})){
-    toast(t('subInactive'));
-    go('auth');
-    roleAuthMsg(t('subInactive'));
-    return;
-  }
   P=await DB.prods(D.owner);
   go('owner');
  }catch(e){showErr(e);go('welcome')}
@@ -973,7 +957,6 @@ btn.onclick=()=>{setHw(!hw);btn.blur();toast(hw?'وضع الماسح مفعّل:
 document.querySelector('#lg').before(btn);paint();
 document.querySelector('#lg').addEventListener('click',paint);
 
-/* في وضع الماسح لا تُفتح الكاميرا تلقائياً بعد كل منتج */
 const quiet=fn=>function(...a){if(!hw)return fn(...a);const o=openScan;openScan=()=>{};try{return fn(...a)}finally{openScan=o}};
 addP=quiet(addPImpl);posCode=quiet(posCodeImpl);
 
@@ -990,7 +973,6 @@ function route(code){
     if(P.some(p=>p.code===code))openForm(code);else{openForm();$('#f_c').value=code}}
 }
 
-/* الماسح USB / بلوتوث يعمل كلوحة مفاتيح سريعة تنتهي بـ Enter أو Tab */
 let buf='',last=0,field=null,before='';
 const charOf=e=>{
   if(/^[ -~]$/.test(e.key))return e.key;
@@ -1032,7 +1014,6 @@ const URI='data:image/svg+xml,'+encodeURIComponent(SVG);
 document.documentElement.style.setProperty('--logo',`url("${URI}")`);
 const welcomeBase=vWelcome;vWelcome=()=>{welcomeBase();const m=$('.mark');if(m){m.style.padding=0;m.innerHTML=`<img src="${URI}" alt="سلّتي" style="width:100%">`}};
 
-/* الأصوات */
 let ac,snd=lget('snd')!==false;
 document.addEventListener('click',e=>{if(!snd||!e.target.closest('button'))return;try{
   ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
@@ -1041,7 +1022,6 @@ document.addEventListener('click',e=>{if(!snd||!e.target.closest('button'))retur
   g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.08);
   o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.09)}catch(_){}},true);
 
-/* درج الكاش: نبضة ESC/POS عبر طابعة الإيصالات */
 const KICK=new Uint8Array([27,112,0,25,250]);
 async function drawer(type,ask){
   try{
@@ -1071,7 +1051,6 @@ window.slDrawer=t=>{if(t){lset('drawer',t)}if(!lget('drawer')){toast('اربط �
 const saleBase=sell;sell=m=>{if(m==='cash'&&POS.length&&lget('drawer'))openDrawer(false);return saleBase(m)};
 const posBase=vPos;vPos=()=>{posBase();$('.hd')?.insertAdjacentHTML('afterend','<button class="b o w" onclick="slDrawer()">فتح درج الكاش</button>')};
 
-/* تبويب الإدارة */
 T.ar.mgr='الإدارة';T.en.mgr='Manage';IC.mgr=IC.user;
 const baseNav=nav;nav=l=>baseNav(D.view==='owner'?[...l,['m','mgr']]:l);
 let page='set',mgrUnlocked=false,debts=[],day,month;
